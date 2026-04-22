@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)file:///C:/Users/LEVY/Downloads/assistente_teologico_1.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assistente Teológico — Bacharelado</title>
+<link href="./Assistente Teológico — Bacharelado_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f7f4ef; --surface: #ffffff; --surface2: #f0ece4; --border: #ddd8cf;
+    --text: #1a1612; --text2: #6b6259;
+    --accent: #7c4f2a; --accent-light: #f5ede3; --accent-dark: #4d2f16;
+    --teal: #1a6b5a; --teal-light: #e2f4ef;
+    --amber: #b06c10; --amber-light: #fdf0db;
+    --purple: #5a3e8a; --purple-light: #ede8f7;
+    --coral: #b0402a; --coral-light: #faece7;
+    --radius: 10px; --radius-sm: 6px;
+    --font-serif: 'Lora', Georgia, serif;
+    --font-sans: 'Source Sans 3', system-ui, sans-serif;
+  }
+  body { font-family: var(--font-sans); background: var(--bg); color: var(--text); min-height: 100vh; }
+  .app { max-width: 680px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+
+  header { margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+  header h1 { font-family: var(--font-serif); font-size: 22px; font-weight: 600; color: var(--accent-dark); margin-bottom: 4px; }
+  header p { font-size: 14px; color: var(--text2); }
+
+  .setup-box { background: var(--amber-light); border: 1px solid #e5b870; border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1.5rem; font-size: 13px; color: var(--amber); }
+  .setup-box summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; }
+  .setup-box summary::before { content: "⚙"; font-size: 14px; }
+  .api-row { display: flex; gap: 8px; margin-top: 10px; }
+  .api-row input { flex: 1; padding: 8px 10px; border: 1px solid #e5b870; border-radius: var(--radius-sm); font-size: 13px; background: #fff; color: var(--text); font-family: monospace; }
+  .api-row button { padding: 8px 16px; background: var(--amber); color: #fff; border: none; border-radius: var(--radius-sm); font-size: 13px; cursor: pointer; font-family: var(--font-sans); font-weight: 500; }
+  .hint { margin-top: 10px; font-size: 12px; color: var(--text2); line-height: 1.6; }
+  .hint ol { margin: 6px 0 0 16px; }
+  .hint ol li { margin-bottom: 2px; }
+
+  .api-ok { display: none; background: var(--teal-light); border: 1px solid #8fd4c0; border-radius: var(--radius); padding: 8px 14px; margin-bottom: 1.5rem; font-size: 13px; color: var(--teal); align-items: center; gap: 6px; }
+
+  .section-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text2); margin-bottom: 8px; }
+
+  .disciplines { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-bottom: 1.5rem; }
+  .disc-btn { padding: 10px 10px 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); cursor: pointer; text-align: left; transition: all 0.15s; display: flex; flex-direction: column; gap: 4px; }
+  .disc-btn:hover { background: var(--accent-light); border-color: #c4a47c; }
+  .disc-btn.active { border: 1.5px solid var(--accent); background: var(--accent-light); }
+  .disc-btn .icon { font-size: 18px; line-height: 1; }
+  .disc-btn .name { font-size: 12px; font-weight: 500; color: var(--text); line-height: 1.3; }
+
+  .modes { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1rem; }
+  .mode-btn { padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 13px; color: var(--text2); cursor: pointer; font-family: var(--font-sans); transition: all 0.15s; }
+  .mode-btn:hover { background: var(--surface2); }
+  .mode-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .input-area { margin-bottom: 1.25rem; }
+  .input-area label { display: block; font-size: 13px; color: var(--text2); margin-bottom: 6px; }
+  .input-row { display: flex; gap: 8px; }
+  .input-row input { flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 14px; background: var(--surface); color: var(--text); font-family: var(--font-sans); transition: border-color 0.15s; }
+  .input-row input:focus { outline: none; border-color: var(--accent); }
+  .send-btn { padding: 10px 20px; background: var(--accent); color: #fff; border: none; border-radius: var(--radius); font-size: 14px; font-weight: 500; cursor: pointer; font-family: var(--font-sans); transition: background 0.15s; white-space: nowrap; }
+  .send-btn:hover { background: var(--accent-dark); }
+  .send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .loading { padding: 2.5rem; text-align: center; font-size: 14px; color: var(--text2); }
+  .loading::after { content: ''; display: block; width: 28px; height: 28px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 12px auto 0; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .result-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-top: 0.5rem; }
+  .result-header { padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface2); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: 11px; padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+  .badge-resumo { background: var(--teal-light); color: var(--teal); }
+  .badge-flashcards { background: var(--amber-light); color: var(--amber); }
+  .badge-mapa { background: var(--purple-light); color: var(--purple); }
+  .badge-ministerio { background: var(--coral-light); color: var(--coral); }
+  .result-meta { font-size: 12px; color: var(--text2); }
+
+  .result-body { padding: 20px; font-size: 15px; line-height: 1.75; color: var(--text); }
+  .result-body h3 { font-family: var(--font-serif); font-size: 15px; font-weight: 600; color: var(--accent-dark); margin: 16px 0 6px; }
+  .result-body h3:first-child { margin-top: 0; }
+  .result-body p { margin-bottom: 10px; }
+  .result-body p:last-child { margin-bottom: 0; }
+
+  .flashcard-grid { display: grid; gap: 10px; }
+  .flashcard { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+  .fc-q { padding: 10px 14px; font-size: 14px; font-weight: 500; background: var(--amber-light); color: var(--amber); border-bottom: 1px solid var(--border); }
+  .fc-a { padding: 10px 14px; font-size: 14px; color: var(--text); line-height: 1.6; }
+
+  .mapa-central { font-size: 14px; font-weight: 600; color: var(--accent-dark); font-family: var(--font-serif); padding: 10px 14px; background: var(--accent-light); border-radius: var(--radius-sm); margin-bottom: 12px; border-left: 3px solid var(--accent); }
+  .mapa-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+  .mapa-tag { font-size: 11px; padding: 3px 10px; border-radius: 999px; font-weight: 600; white-space: nowrap; margin-top: 2px; flex-shrink: 0; }
+  .mapa-points { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  .error-box { padding: 14px 16px; background: var(--coral-light); border-radius: var(--radius); font-size: 13px; color: var(--coral); border: 1px solid #e5b0a0; line-height: 1.6; }
+
+  @media (max-width: 480px) {
+    .app { padding: 1rem 0.875rem 3rem; }
+    header h1 { font-size: 19px; }
+    .disciplines { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+    .send-btn { padding: 10px 14px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <h1>Assistente Teológico</h1>
+    <p>Bacharelado em Teologia — estudo com IA gratuita (Google Gemini)</p>
+  </header>
+
+  <details class="setup-box" id="setup-box">
+    <summary>Configurar chave de API do Gemini</summary>
+    <div class="api-row">
+      <input type="password" id="api-key-input" placeholder="AIza...">
+      <button onclick="saveKey()">Salvar</button>
+    </div>
+    <div class="hint">
+      Como obter sua chave gratuita:
+      <ol>
+        <li>Acesse <strong>aistudio.google.com</strong> no navegador</li>
+        <li>Faça login com sua conta Google</li>
+        <li>Clique em <strong>"Get API Key"</strong> → <strong>"Create API Key"</strong></li>
+        <li>Copie a chave gerada e cole no campo acima</li>
+      </ol>
+      Gratuito, sem cartão de crédito. A chave fica salva só neste dispositivo.
+    </div>
+  </details>
+
+  <div class="api-ok" id="api-ok" style="display: flex;">✓ Chave configurada. Pode começar a estudar!</div>
+
+  <span class="section-label">Disciplina</span>
+  <div class="disciplines" id="disciplines"><button class="disc-btn" data-id="hermeneutica">
+      <span class="icon">📖</span>
+      <span class="name">Hermenêutica</span>
+    </button><button class="disc-btn" data-id="teo-sistematica">
+      <span class="icon">🏛</span>
+      <span class="name">Teologia Sistemática</span>
+    </button><button class="disc-btn" data-id="at">
+      <span class="icon">📜</span>
+      <span class="name">Antigo Testamento</span>
+    </button><button class="disc-btn" data-id="nt">
+      <span class="icon">✝</span>
+      <span class="name">Novo Testamento</span>
+    </button><button class="disc-btn" data-id="historia">
+      <span class="icon">⛪</span>
+      <span class="name">História Eclesiástica</span>
+    </button><button class="disc-btn" data-id="homiletica">
+      <span class="icon">🎙</span>
+      <span class="name">Homilética</span>
+    </button><button class="disc-btn" data-id="etica">
+      <span class="icon">⚖</span>
+      <span class="name">Ética Cristã</span>
+    </button><button class="disc-btn" data-id="grego">
+      <span class="icon">🔤</span>
+      <span class="name">Grego NT</span>
+    </button><button class="disc-btn" data-id="hebraico">
+      <span class="icon">📝</span>
+      <span class="name">Hebraico</span>
+    </button><button class="disc-btn" data-id="missiologia">
+      <span class="icon">🌍</span>
+      <span class="name">Missiologia</span>
+    </button><button class="disc-btn" data-id="apologetica">
+      <span class="icon">🛡</span>
+      <span class="name">Apologética</span>
+    </button><button class="disc-btn" data-id="pneumatologia">
+      <span class="icon">🕊</span>
+      <span class="name">Pneumatologia</span>
+    </button></div>
+
+  <span class="section-label">Tipo de conteúdo</span>
+  <div class="modes" id="modes">
+    <button class="mode-btn active" data-mode="resumo">Resumo didático</button>
+    <button class="mode-btn" data-mode="flashcards">Flashcards</button>
+    <button class="mode-btn" data-mode="mapa">Mapa conceitual</button>
+    <button class="mode-btn" data-mode="ministerio">Aplicação ministerial</button>
+  </div>
+
+  <div class="input-area">
+    <label>Tema que você quer estudar</label>
+    <div class="input-row">
+      <input type="text" id="topic-input" placeholder="Ex: doutrina da justificação...">
+      <button class="send-btn" id="send-btn">Gerar</button>
+    </div>
+  </div>
+
+  <div id="result-area"></div>
+</div>
+
+<script>
+const disciplines = [
+  { id: 'hermeneutica', name: 'Hermenêutica', icon: '📖' },
+  { id: 'teo-sistematica', name: 'Teologia Sistemática', icon: '🏛' },
+  { id: 'at', name: 'Antigo Testamento', icon: '📜' },
+  { id: 'nt', name: 'Novo Testamento', icon: '✝' },
+  { id: 'historia', name: 'História Eclesiástica', icon: '⛪' },
+  { id: 'homiletica', name: 'Homilética', icon: '🎙' },
+  { id: 'etica', name: 'Ética Cristã', icon: '⚖' },
+  { id: 'grego', name: 'Grego NT', icon: '🔤' },
+  { id: 'hebraico', name: 'Hebraico', icon: '📝' },
+  { id: 'missiologia', name: 'Missiologia', icon: '🌍' },
+  { id: 'apologetica', name: 'Apologética', icon: '🛡' },
+  { id: 'pneumatologia', name: 'Pneumatologia', icon: '🕊' },
+];
+
+let selectedDisc = null;
+let selectedMode = 'resumo';
+
+const modeLabels = { resumo:'Resumo didático', flashcards:'Flashcards', mapa:'Mapa conceitual', ministerio:'Aplicação ministerial' };
+const modeBadge = { resumo:'badge-resumo', flashcards:'badge-flashcards', mapa:'badge-mapa', ministerio:'badge-ministerio' };
+const mapaColors = [['#e2f4ef','#1a6b5a'],['#ede8f7','#5a3e8a'],['#fdf0db','#b06c10'],['#faece7','#b0402a'],['#e5f0fb','#1a4a8a']];
+
+function saveKey() {
+  const k = document.getElementById('api-key-input').value.trim();
+  if (!k) { alert('Cole a chave antes de salvar.'); return; }
+  localStorage.setItem('gemini_key', k);
+  checkKey();
+}
+
+function checkKey() {
+  if (localStorage.getItem('gemini_key')) {
+    document.getElementById('setup-box').removeAttribute('open');
+    document.getElementById('api-ok').style.display = 'flex';
+  }
+}
+
+function getKey() { return localStorage.getItem('gemini_key') || ''; }
+
+function renderDisciplines() {
+  document.getElementById('disciplines').innerHTML = disciplines.map(d =>
+    `<button class="disc-btn${selectedDisc===d.id?' active':''}" data-id="${d.id}">
+      <span class="icon">${d.icon}</span>
+      <span class="name">${d.name}</span>
+    </button>`
+  ).join('');
+  document.querySelectorAll('.disc-btn').forEach(b =>
+    b.addEventListener('click', () => { selectedDisc = b.dataset.id; renderDisciplines(); })
+  );
+}
+
+document.getElementById('modes').addEventListener('click', e => {
+  const b = e.target.closest('.mode-btn');
+  if (!b) return;
+  document.querySelectorAll('.mode-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  selectedMode = b.dataset.mode;
+});
+
+document.getElementById('send-btn').addEventListener('click', generate);
+document.getElementById('topic-input').addEventListener('keydown', e => { if (e.key === 'Enter') generate(); });
+
+async function generate() {
+  const topic = document.getElementById('topic-input').value.trim();
+  if (!topic) { alert('Digite um tema para estudar.'); return; }
+  const key = getKey();
+  if (!key) {
+    alert('Configure sua chave do Gemini primeiro (seção no topo).');
+    document.getElementById('setup-box').open = true;
+    return;
+  }
+
+  const disc = disciplines.find(d => d.id === selectedDisc);
+  const discName = disc ? disc.name : 'Teologia Geral';
+  const btn = document.getElementById('send-btn');
+  btn.disabled = true;
+  document.getElementById('result-area').innerHTML = '<div class="loading">Gerando conteúdo...</div>';
+
+  const prompts = {
+    resumo: `Você é um professor de teologia evangélica. Crie um resumo didático sobre "${topic}" em ${discName} para um estudante de bacharelado que é pastor pentecostal. Use linguagem clara e teologicamente precisa. Organize com subtítulos em **negrito** e parágrafos curtos. Máximo 400 palavras. Responda em português do Brasil.`,
+    flashcards: `Você é professor de teologia. Crie 5 flashcards sobre "${topic}" em ${discName}. Responda APENAS com JSON puro, sem markdown, sem texto antes ou depois, sem blocos de código. Formato exato: {"flashcards":[{"pergunta":"...","resposta":"..."}]}`,
+    mapa: `Crie um mapa conceitual sobre "${topic}" em ${discName}. Responda APENAS com JSON puro, sem markdown, sem texto antes ou depois, sem blocos de código. Formato exato: {"conceito_central":"...","ramos":[{"tema":"...","pontos":["...","..."]}]}`,
+    ministerio: `Você é professor de teologia e pastor experiente. Explique como "${topic}" de ${discName} se aplica na vida ministerial de um pastor pentecostal: na pregação, no aconselhamento e na liderança da igreja. Seja prático e específico. Máximo 350 palavras. Responda em português do Brasil.`
+  };
+
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompts[selectedMode] }] }],
+          generationConfig: { maxOutputTokens: 1024, temperature: 0.7 }
+        })
+      }
+    );
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error?.message || `Erro HTTP ${res.status}`);
+    }
+
+    const data = await res.json();
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    if (!text) throw new Error('Resposta vazia. Tente novamente.');
+    renderResult(text, discName, topic);
+  } catch(e) {
+    document.getElementById('result-area').innerHTML =
+      `<div class="error-box"><strong>Erro:</strong> ${e.message}<br><br>Verifique se a chave está correta em aistudio.google.com → API Keys.</div>`;
+  }
+  btn.disabled = false;
+}
+
+function renderResult(text, discName, topic) {
+  let body = '';
+  if (selectedMode === 'flashcards' || selectedMode === 'mapa') {
+    try {
+      const clean = text.replace(/```json|```/g,'').trim();
+      const parsed = JSON.parse(clean);
+      if (selectedMode === 'flashcards') {
+        body = `<div class="flashcard-grid">${parsed.flashcards.map(f =>
+          `<div class="flashcard">
+            <div class="fc-q">P: ${f.pergunta}</div>
+            <div class="fc-a">R: ${f.resposta}</div>
+          </div>`
+        ).join('')}</div>`;
+      } else {
+        body = `<div class="mapa-central">Conceito central: ${parsed.conceito_central}</div>
+          ${parsed.ramos.map((r,i) => {
+            const [bg,tc] = mapaColors[i % mapaColors.length];
+            return `<div class="mapa-item">
+              <span class="mapa-tag" style="background:${bg};color:${tc}">${r.tema}</span>
+              <span class="mapa-points">${r.pontos.join(' · ')}</span>
+            </div>`;
+          }).join('')}`;
+      }
+    } catch {
+      body = `<p style="white-space:pre-wrap">${text}</p>`;
+    }
+  } else {
+    const formatted = text
+      .replace(/\*\*(.+?)\*\*/g, '</p><h3>$1</h3><p>')
+      .replace(/\n\n+/g, '</p><p>')
+      .replace(/\n/g, ' ');
+    body = `<p>${formatted}</p>`;
+  }
+
+  document.getElementById('result-area').innerHTML = `
+    <div class="result-card">
+      <div class="result-header">
+        <span class="badge ${modeBadge[selectedMode]}">${modeLabels[selectedMode]}</span>
+        <span class="result-meta">${discName} — ${topic}</span>
+      </div>
+      <div class="result-body">${body}</div>
+    </div>`;
+}
+
+renderDisciplines();
+checkKey();
+</script>
+
+
+</body></html>
